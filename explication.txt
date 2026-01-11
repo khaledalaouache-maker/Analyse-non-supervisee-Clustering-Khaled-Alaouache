@@ -1,0 +1,66 @@
+EXPLICATIONS DES VISUALISATIONS
+==============================
+
+Ce document explique les trois visualisations générées par le script d'analyse.
+
+
+1. PROJECTION PCA (pca.png)
+---------------------------
+Ce qu'elle montre :
+- Un nuage de points 2D de toutes les données d'équipement
+- Les points sont colorés selon le label "faulty" (0 = normal, 1 = défectueux)
+
+Que représentent X et Y :
+- Axe X : Composante principale 1 (PC1) – direction de la plus grande variance des données
+- Axe Y : Composante principale 2 (PC2) – direction de la seconde plus grande variance
+
+Comment interpréter :
+- La PCA réduit toutes les caractéristiques (température, pression, vibration, humidité, équipement, localisation)
+  en 2 dimensions tout en préservant un maximum de variance
+- Les points proches ont des mesures similaires
+- Si les équipements défectueux forment des groupes distincts, cela suggère que les anomalies ont des motifs reconnaissables
+- PC1 et PC2 sont des combinaisons linéaires de toutes les caractéristiques d'origine
+
+
+2. PROJECTION t-SNE (tsne.png)
+------------------------------
+Ce qu'elle montre :
+- Un nuage de points 2D utilisant la réduction de dimensionnalité t-SNE
+- Les points sont colorés selon le label "faulty" (0 = normal, 1 = défectueux)
+
+Que représentent X et Y :
+- Axe X : Dimension t-SNE 1 – coordonnée d'intégration non linéaire
+- Axe Y : Dimension t-SNE 2 – coordonnée d'intégration non linéaire
+
+Comment interpréter :
+- t-SNE préserve la structure LOCALE du voisinage (les points similaires restent proches)
+- Meilleur pour révéler des groupes et des motifs locaux que la PCA
+- Les distances entre groupes éloignés ne sont PAS significatives
+- Si les équipements défectueux se regroupent, l'algorithme a trouvé un motif distinctif
+- Plus lent que la PCA mais révèle souvent des structures que la PCA ne voit pas
+
+
+3. CLUSTERING KMEANS (kmeans.png)
+----------------------------------
+Ce qu'elle montre :
+- Un nuage de points 2D utilisant les coordonnées PCA (identique à pca.png)
+- Les points sont colorés selon l'appartenance au cluster KMeans (0, 1 ou 2)
+- Le style du marqueur indique le vrai label "faulty"
+
+Que représentent X et Y :
+- Axe X : Composante principale 1 (identique au graphique PCA)
+- Axe Y : Composante principale 2 (identique au graphique PCA)
+
+Comment interpréter :
+- KMeans regroupe les données en 3 clusters selon la similarité dans l'espace des caractéristiques
+- Comparez les couleurs des clusters avec le style des marqueurs pour voir si le clustering capture les équipements défectueux
+- Si un cluster contient principalement des marqueurs défectueux, le clustering a bien identifié les anomalies
+- Les clusters représentent différents états de fonctionnement des équipements
+
+
+REMARQUES GÉNÉRALES
+-------------------
+- Toutes les visualisations utilisent les mêmes données de base avec des méthodes d'analyse différentes
+- Le label "faulty" est utilisé uniquement pour l'évaluation (pas pour le clustering ou la projection)
+- Utilisez le tableau croisé pour quantifier l'alignement entre clusters et labels "faulty"
+- Les points qui se superposent indiquent des équipements avec des mesures très similaires
